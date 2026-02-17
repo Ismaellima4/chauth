@@ -10,16 +10,17 @@ pub struct AuthBody {
 
 #[derive(Debug, Deserialize)]
 pub struct AuthPayload {
-    client_id: String,
-    client_secret: String,
+    pub client_id: u32,
+    pub client_secret: String,
 }
 
 #[derive(Debug)]
-enum AuthError {
+pub enum AuthError {
     WrongCredentials,
     MissingCredentials,
     TokenCreation,
     InvalidToken,
+    UserNotFound,
 }
 
 impl AuthBody {
@@ -38,6 +39,7 @@ impl IntoResponse for AuthError {
             AuthError::MissingCredentials => (StatusCode::BAD_REQUEST, "Missing credentials"),
             AuthError::TokenCreation => (StatusCode::INTERNAL_SERVER_ERROR, "Token creation error"),
             AuthError::InvalidToken => (StatusCode::BAD_REQUEST, "Invalid token"),
+            AuthError::UserNotFound => (StatusCode::NOT_FOUND, "user not found"),
         };
 
         let body = Json(json!({

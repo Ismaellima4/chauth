@@ -1,5 +1,6 @@
 use jsonwebtoken::{DecodingKey, EncodingKey};
 
+#[derive(Clone, Debug)]
 pub struct Keys {
     pub encoding: EncodingKey,
     pub decoding: DecodingKey,
